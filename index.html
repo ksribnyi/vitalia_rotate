@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rotate 3 Images</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .gallery {
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .panel {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      animation: spin var(--speed, 18s) linear infinite;
+      transform-origin: center;
+    }
+
+    .panel:nth-child(1) img { --speed: 18s; }
+    .panel:nth-child(2) img { --speed: 22s; animation-direction: reverse; }
+    .panel:nth-child(3) img { --speed: 26s; }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery">
+    <div class="panel">
+      <img src="./5447607613852946104.jpg" alt="Image 1" />
+    </div>
+    <div class="panel">
+      <img src="./5447607613852946106.jpg" alt="Image 2" />
+    </div>
+    <div class="panel">
+      <img src="./5447607613852946108.jpg" alt="Image 3" />
+    </div>
+  </div>
+</body>
+</html>
